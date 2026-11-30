@@ -507,3 +507,10 @@ Contributions are welcome. Read the [contributing guide](CONTRIBUTING.md) and th
 ## License
 
 Open source under the [MIT License](LICENSE).
+
+## Chat message rendering
+
+The website renders message Markdown through React with raw HTML disabled.
+Fenced code blocks retain syntax highlighting; inline code and emphasis remain
+available. The website test suite checks unsafe HTML, script links and ordinary
+formatting. Run `npm test` from `website` to execute these checks.

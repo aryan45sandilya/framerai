@@ -1,4 +1,5 @@
 import React from "react";
+import ReactMarkdown from "react-markdown";
 import { User, Bot, Copy, Check, AlertCircle, RefreshCw } from "lucide-react";
 import CodeBlock from "../CodeBlock/CodeBlock";
 
@@ -43,12 +44,17 @@ export default function MessageBubble({ message, isStreaming, onRetry }) {
         }
       }
       return (
-        <div key={i} className="text-content" dangerouslySetInnerHTML={{
-          __html: part
-            .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-            .replace(/`(.*?)`/g, '<code class="inline-code">$1</code>')
-            .replace(/\n/g, "<br/>"),
-        }} />
+        <div key={i} className="text-content">
+          <ReactMarkdown
+            skipHtml
+            components={{
+              p: ({ children }) => <p style={{ whiteSpace: "pre-wrap" }}>{children}</p>,
+              code: ({ children }) => <code className="inline-code">{children}</code>,
+            }}
+          >
+            {part}
+          </ReactMarkdown>
+        </div>
       );
     });
   };
