@@ -34,12 +34,12 @@ discussed before you invest time.
 |------|-------------|
 | `model/` | Model architecture, tokenizer, configs, data loader, and inference worker. |
 | `build.py` | Command line entry point to build, train, and export models. |
-| `train.sh` | Convenience wrapper around common training runs. |
+| `scripts/train.sh` | Convenience wrapper around common training runs. |
 | `backend/` | Express API server and WebSocket streaming. |
 | `website/` | React frontend built with Vite. |
 | `.github/` | CI workflows, issue and pull request templates. |
 
-See [GUIDE.md](GUIDE.md) for a deeper walkthrough of each component.
+See [docs/GUIDE.md](docs/GUIDE.md) for a deeper walkthrough of each component.
 
 ## Development setup
 

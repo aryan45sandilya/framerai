@@ -280,7 +280,7 @@ the same numbers programmatically.
 > training compute on the order of 10^25–10^26 FLOPs and licensed corpora at petabyte scale
 > for image, video, and speech. This repository provides the architecture, the training path,
 > and the evaluation to measure progress; it does not provide trained frontier weights. See
-> [TODOS.md](TODOS.md) for the per-modality architecture roadmap.
+> [docs/TODOS.md](docs/TODOS.md) for the per-modality architecture roadmap.
 
 ## Image size and aspect ratio
 
@@ -492,9 +492,9 @@ with supertest and stub the model service, so no Python worker is needed.
 
 ## Documentation
 
-- [Guide](GUIDE.md) - full walkthrough of the model, backend, and website.
+- [Guide](docs/GUIDE.md) - full walkthrough of the model, backend, and website.
 - [Contributing](CONTRIBUTING.md) - development setup, branching model, and pull request flow.
-- [Roadmap and TODOs](TODOS.md) - planned work and open tasks.
+- [Roadmap and TODOs](docs/TODOS.md) - planned work and open tasks.
 - [Changelog](CHANGELOG.md) - notable changes per release.
 - [Code of Conduct](CODE_OF_CONDUCT.md) - community expectations.
 - [Security Policy](SECURITY.md) - how to report vulnerabilities.
@@ -514,3 +514,7 @@ The website renders message Markdown through React with raw HTML disabled.
 Fenced code blocks retain syntax highlighting; inline code and emphasis remain
 available. The website test suite checks unsafe HTML, script links and ordinary
 formatting. Run `npm test` from `website` to execute these checks.
+
+## File organization
+
+Project guides and the development checklist are in `docs/`. Training and maintenance helpers are in `scripts/`; start the pipeline from the repository root with `bash scripts/train.sh`. The model, backend and website remain separate.
