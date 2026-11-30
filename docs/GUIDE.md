@@ -2,7 +2,7 @@
 
 This guide is a hands-on walkthrough of the FramerAI codebase: how the pieces fit
 together, how to run each part, and how to extend them. For a short overview read
-the [README](README.md). For contribution mechanics read [CONTRIBUTING.md](CONTRIBUTING.md).
+the [README](../README.md). For contribution mechanics read [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Table of contents
 
@@ -55,7 +55,7 @@ all three at once.
 | `model/generate.py` | Inference and sampling utilities. |
 | `model/serve.py` | Inference worker driven by the backend over stdin/stdout. |
 | `build.py` | Command line entry point to build, train, and export models. |
-| `train.sh` | Convenience wrapper around the full pipeline. |
+| `scripts/train.sh` | Convenience wrapper around the full pipeline. |
 | `backend/src/` | Express server, routes, services, and the Python bridge. |
 | `website/src/` | React components, hooks, services, and styles. |
 | `data/` | Your local training data. |
@@ -142,7 +142,7 @@ scale total parameters via sparse experts and need multi-node hardware to train.
 The four largest scale their vision, audio, and diffusion towers with the backbone, so
 `framer-2t-a49b` holds two trillion parameters across all five modalities rather than in the
 language model alone. `--size tiny|small|medium|large` remains as a legacy alias, and
-`--preset NAME` selects any preset by name (also available on `train.sh`).
+`--preset NAME` selects any preset by name (also available on `scripts/train.sh`).
 
 ### Why 384 fine-grained experts
 
@@ -416,7 +416,7 @@ Example:
 python build.py --mode all --size tiny --data-dir data --max-steps 10000
 ```
 
-`train.sh` wraps install, build/train/export, and serving. Run `./train.sh --help`
+`scripts/train.sh` wraps install, build/train/export, and serving. Run `./scripts/train.sh --help`
 for options.
 
 ## Training on your own data
@@ -437,7 +437,7 @@ python build.py --mode all --size small --data-dir data --train-modalities
 ```
 
 The loaders live in `model/data.py`; the data layout is documented in
-[data/README.md](data/README.md).
+[data/README.md](../data/README.md).
 
 ## The backend and the inference bridge
 
@@ -548,6 +548,6 @@ cd website && npm ci && npm run build
 
 ## Where to go next
 
-- Pick up an item from [TODOS.md](TODOS.md) or the open issues.
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the branching model and pull request flow.
-- Review [SECURITY.md](SECURITY.md) before reporting a vulnerability.
+- Pick up an item from [docs/TODOS.md](TODOS.md) or the open issues.
+- Read [CONTRIBUTING.md](../CONTRIBUTING.md) for the branching model and pull request flow.
+- Review [SECURITY.md](../SECURITY.md) before reporting a vulnerability.

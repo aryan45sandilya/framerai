@@ -1,6 +1,6 @@
 """Band tests that keep the advertised flagship numbers honest.
 
-`framer-2t-a49b` is documented in README.md and GUIDE.md with specific figures.
+`framer-2t-a49b` is documented in README.md and docs/GUIDE.md with specific figures.
 The architecture pull requests that follow this one replace whole towers - the
 image decoder becomes a latent DiT, the video decoder a spacetime DiT, the audio
 decoder an RVQ codec - and each swap moves the multimodal total. These tests

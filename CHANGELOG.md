@@ -172,7 +172,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it on the meta device (no allocation). QK-norm parameters are now counted.
 - `build.py --estimate` prints the per-tower parameter and memory budget for a
   config and exits; `--list-presets` gains multimodal and model-total columns;
-  `train.sh --preset NAME` reaches any preset from the wrapper script.
+  `scripts/train.sh --preset NAME` reaches any preset from the wrapper script.
 - `FramerConfig.validate()` checks the shape invariants the modules assume (head
   divisibility, patch/image size, MoE routing width, `GroupNorm(32)` channel
   granularity) when a preset is built and after CLI overrides are applied.

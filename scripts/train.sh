@@ -8,16 +8,16 @@
 #   3. Starts the backend + frontend
 #
 # Usage:
-#   chmod +x train.sh
-#   ./train.sh                       # Full pipeline (tiny model, ./data corpus)
-#   ./train.sh --size small          # Larger model
-#   ./train.sh --train-modalities    # Also train image and audio generators
-#   ./train.sh --help                # Show all options
+#   chmod +x scripts/train.sh
+#   ./scripts/train.sh                       # Full pipeline (tiny model, ./data corpus)
+#   ./scripts/train.sh --size small          # Larger model
+#   ./scripts/train.sh --train-modalities    # Also train image and audio generators
+#   ./scripts/train.sh --help                # Show all options
 # ============================================================================
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ -f "$SCRIPT_DIR/.env" ]]; then
     set -a
     source "$SCRIPT_DIR/.env"
@@ -45,7 +45,7 @@ print_help() {
     cat <<'HELP'
 FramerAI Training Pipeline
 
-Usage: ./train.sh [OPTIONS]
+Usage: ./scripts/train.sh [OPTIONS]
 
 Model options:
   --size SIZE            Model size: tiny, small, medium, large (default: tiny)
@@ -91,7 +91,7 @@ while [[ $# -gt 0 ]]; do
         --skip-train)       SKIP_TRAIN=1; shift ;;
         --skip-serve)       SKIP_SERVE=1; shift ;;
         --help|-h)          print_help ;;
-        *) echo "Unknown option: $1"; echo "Run ./train.sh --help for usage"; exit 1 ;;
+        *) echo "Unknown option: $1"; echo "Run ./scripts/train.sh --help for usage"; exit 1 ;;
     esac
 done
 

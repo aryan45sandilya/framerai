@@ -51,4 +51,4 @@ pairs:
 python build.py --mode all --size tiny --data-dir data --train-modalities
 ```
 
-See [examples/](examples/) for ready-to-read samples.
+See [examples/](examples) for ready-to-read samples.
