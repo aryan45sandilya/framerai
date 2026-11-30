@@ -548,6 +548,6 @@ cd website && npm ci && npm run build
 
 ## Where to go next
 
-- Pick up an item from [docs/TODOS.md](docs/TODOS.md) or the open issues.
+- Pick up an item from [docs/TODOS.md](TODOS.md) or the open issues.
 - Read [CONTRIBUTING.md](../CONTRIBUTING.md) for the branching model and pull request flow.
 - Review [SECURITY.md](../SECURITY.md) before reporting a vulnerability.
