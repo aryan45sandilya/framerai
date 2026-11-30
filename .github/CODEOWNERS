@@ -4,7 +4,7 @@
 # Model and training pipeline
 /model/         @mantreshkhurana
 /build.py       @mantreshkhurana
-/train.sh       @mantreshkhurana
+/scripts/train.sh       @mantreshkhurana
 /requirements.txt @mantreshkhurana
 
 # Backend API
